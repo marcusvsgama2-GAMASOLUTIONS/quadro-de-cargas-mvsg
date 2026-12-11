@@ -563,7 +563,7 @@ window.TextosQuadro={"par": {"ISO": "PADRÃO GERAL — vale para os circuitos e 
   }
   function pct(x) { return ehNum(x) ? fmt(x * 100, 2) + ' %' : esc(x === '' || x === null || x === undefined ? '—' : x); }
   function mm(x) { return ehNum(x) ? fmt(x) + ' mm²' : esc(x === '' || x === null || x === undefined ? '—' : x); }
-  function val(x) { return x === null || x === undefined ? '' : (ehNum(x) ? String(x).replace('.', ',') : String(x)); }
+  function val(x) { return x === null || x === undefined ? '' : (ehNum(x) ? String(Number(x.toPrecision(12))).replace('.', ',') : String(x)); }
   function lerNum(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.'); if (s === '') return null; var n = Number(s); return isFinite(n) ? n : NaN; }
   function ok(s) { return typeof s === 'string' && s.substring(0, 2) === 'OK'; }
   function selo(s) { if (s === '' || s === null || s === undefined) return ''; return '<span class="selo ' + (ok(s) ? 'ok' : 'al') + '">' + esc(s) + '</span>'; }
